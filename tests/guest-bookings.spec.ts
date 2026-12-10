@@ -44,6 +44,6 @@ test("guest cancellation requires confirmation before calling cancel_reservation
 
   await page.getByRole("button", { name: "Cancel booking", exact: true }).click();
   await page.getByRole("button", { name: "Confirm cancel", exact: true }).click();
-  expect(attempts).toBe(1);
   await expect(page.getByText("cancelled", { exact: true })).toBeVisible();
+  expect(attempts).toBe(1);
 });
